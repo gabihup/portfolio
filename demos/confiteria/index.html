@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Confitería Madarro, Lugo, desde 1891. Cañas, corona de almendra, pastas de té, tartas y roscón de Reyes en Rúa da Raíña 13. Propuesta demo no oficial." />
+<link rel="icon" href="data:," />
+<title>Confitería Madarro · Lugo, desde 1891</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#faf6ee;
+    --bg-2:#f3ecdd;
+    --surface:#fffdf8;
+    --ink:#22302a;
+    --ink-soft:#5b6a61;
+    --green:#14342a;
+    --green-2:#0d271e;
+    --gold:#b98a3c;
+    --gold-soft:#e7d3a8;
+    --berry:#8c2f39;
+    --line:#e3d9c4;
+    --field:#ffffff;
+    --shadow:0 24px 60px rgba(20,52,42,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a15;
+      --bg-2:#0f211a;
+      --surface:#12261e;
+      --ink:#f0e9d8;
+      --ink-soft:#b7c2b4;
+      --green:#123128;
+      --green-2:#0a1f17;
+      --gold:#d3a856;
+      --gold-soft:#8a6f3a;
+      --berry:#d98a92;
+      --line:#274236;
+      --field:#0e2018;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button,select,summary,input:not([type="checkbox"]){min-height:44px}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:52px;padding:14px 26px;border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;
+    transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:var(--gold);color:#1d1503}
+  .btn-gold:hover{background:#cda050}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .btn-green{background:var(--green);color:#f5edd9}
+  .btn-green:hover{background:var(--green-2)}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .3s ease,box-shadow .3s ease,color .3s ease;
+    color:#fff;
+  }
+  .nav.scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);box-shadow:0 10px 34px rgba(13,39,30,.14);backdrop-filter:blur(12px)}
+  .nav-in{display:flex;align-items:center;gap:28px;padding:16px 0}
+  .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
+  .brand b{font-family:"Playfair Display",Georgia,serif;font-size:1.55rem;font-weight:700;letter-spacing:.01em}
+  .brand span{font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.85;margin-top:4px}
+  .nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 2px;opacity:.94}
+  .nav-links a:hover{color:var(--gold-soft)}
+  .nav.scrolled .nav-links a:hover{color:var(--gold)}
+  .nav .btn{min-height:46px;padding:10px 20px}
+  @media (max-width:860px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--green-2)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;animation:heroZoom 14s ease-out both}
+  @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,28,21,.55) 0%,rgba(10,28,21,.08) 34%,rgba(10,28,21,.32) 58%,rgba(8,24,18,.88) 100%);
+  }
+  .hero-in{position:relative;z-index:2;padding:150px 0 54px;width:min(1180px,100% - 40px);margin-inline:auto}
+  .hero .eyebrow{color:var(--gold-soft)}
+  .hero .eyebrow::before{background:var(--gold-soft)}
+  .hero h1{font-size:clamp(2.9rem,7.2vw,5.6rem);font-weight:600;max-width:12ch;margin:18px 0 20px;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p.lead{font-size:clamp(1.05rem,2vw,1.28rem);max-width:56ch;margin:0 0 32px;color:#f3ecdc}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:42px}
+  .hero-facts{
+    display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(255,255,255,.28);padding-top:22px;
+  }
+  .fact{padding-right:34px;margin-right:34px;border-right:1px solid rgba(255,255,255,.22)}
+  .fact:last-child{border-right:0;margin-right:0;padding-right:0}
+  .fact b{display:flex;align-items:center;gap:7px;font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;font-weight:700}
+  .fact b svg{width:19px;height:19px;color:var(--gold-soft)}
+  .fact span{display:block;font-size:.82rem;letter-spacing:.06em;color:#e8dfca;margin-top:2px}
+  @media (max-width:640px){
+    .brand span{font-size:.58rem;letter-spacing:.2em;white-space:nowrap}
+    .hero .eyebrow{font-size:.66rem;letter-spacing:.15em}
+    .hero-in{padding-top:120px;padding-bottom:118px}
+    .fact{padding-right:18px;margin-right:18px}
+    .fact b{font-size:1.25rem}
+    .hero-ctas .btn{flex:1 1 auto}
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee{background:var(--green);color:#e9dcbc;overflow:hidden;padding:14px 0;border-block:1px solid rgba(231,211,168,.25)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 36s linear infinite}
+  .marquee span{
+    font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.12rem;
+    padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:52px;
+  }
+  .marquee span::after{content:"✦";font-style:normal;font-size:.7rem;color:var(--gold)}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
+
+  /* ---------- Sections ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:720px;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:600;margin:16px 0 14px;text-wrap:balance}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1.06rem}
+  /* Content is visible by default; the rise animation only plays when a
+     block scrolls into view, so nothing depends on JS to be seen. */
+  .reveal.in{animation:rise .8s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.reveal.in{animation:none}}
+
+  /* Historia */
+  .historia{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .historia h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:600;margin:16px 0 18px;text-wrap:balance}
+  .historia p{color:var(--ink-soft);margin:0 0 16px}
+  .historia p strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .stat{border-top:2px solid var(--gold);padding-top:14px}
+  .stat b{font-family:"Playfair Display",Georgia,serif;font-size:2rem;display:block;line-height:1}
+  .stat span{font-size:.86rem;color:var(--ink-soft)}
+  .historia-fig{position:relative}
+  .historia-fig img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+  .historia-fig figcaption{
+    position:absolute;left:18px;bottom:18px;background:rgba(13,39,30,.86);color:#f3ecdc;
+    padding:12px 18px;border-radius:14px;font-size:.9rem;backdrop-filter:blur(6px);max-width:calc(100% - 36px);
+  }
+  .historia-fig figcaption b{font-family:"Playfair Display",Georgia,serif}
+  @media (max-width:900px){.historia{grid-template-columns:1fr;gap:40px}.historia-fig img{aspect-ratio:16/11}}
+
+  /* Especialidades */
+  .especialidades{background:var(--bg-2)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 34px rgba(20,52,42,.07);
+  }
+  .card-img{overflow:hidden;aspect-ratio:16/10}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .card:hover .card-img img{transform:scale(1.05)}
+  .card-body{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+  .card-tag{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--berry)}
+  .card h3{font-size:1.7rem;font-weight:600;margin:10px 0 10px}
+  .card p{color:var(--ink-soft);margin:0 0 22px;flex:1}
+  .card .btn{align-self:flex-start;min-height:48px}
+  @media (max-width:820px){.cards{grid-template-columns:1fr}}
+
+  /* Navidad */
+  .navidad{background:var(--green);color:#f3ecdc;position:relative;overflow:hidden}
+  .navidad::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background:radial-gradient(720px 420px at 88% -10%,rgba(185,138,60,.32),transparent 62%),
+               radial-gradient(560px 380px at -8% 108%,rgba(140,47,57,.28),transparent 60%);
+  }
+  .navidad .wrap{position:relative}
+  .navidad .eyebrow{color:var(--gold-soft)}
+  .navidad .eyebrow::before{background:var(--gold-soft)}
+  .navidad-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .navidad h2{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:600;margin:16px 0 18px;text-wrap:balance}
+  .navidad h2 em{font-style:italic;color:var(--gold-soft)}
+  .navidad p{color:#ddd2b8;margin:0 0 18px}
+  .navidad ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+  .navidad li{display:flex;gap:12px;align-items:flex-start;color:#efe6cf}
+  .navidad li svg{width:20px;height:20px;flex:none;color:var(--gold-soft);margin-top:3px}
+  .countdown{display:flex;gap:12px;margin:0 0 30px;flex-wrap:wrap}
+  .cd{
+    background:rgba(255,255,255,.07);border:1px solid rgba(231,211,168,.35);
+    border-radius:16px;padding:12px 0;width:84px;text-align:center;
+  }
+  .cd b{font-family:"Playfair Display",Georgia,serif;font-size:1.9rem;display:block;line-height:1}
+  .cd span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#d8cbab}
+  .cd-label{width:100%;font-size:.88rem;color:#d8cbab;margin:0 0 2px}
+  .navidad-fig img{border-radius:var(--radius);aspect-ratio:4/3.4;object-fit:cover;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  @media (max-width:900px){.navidad-grid{grid-template-columns:1fr;gap:40px}}
+
+  /* Encargo */
+  .encargo-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  form.encargo{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;box-shadow:var(--shadow);
+  }
+  .field{margin-bottom:20px}
+  .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--field);color:var(--ink);font-size:1rem;min-height:52px;
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .field .hint{font-size:.85rem;color:var(--ink-soft);margin-top:6px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stepper{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+  .stepper button{
+    width:52px;min-height:52px;border:0;background:transparent;color:var(--ink);
+    font-size:1.4rem;cursor:pointer;line-height:1;
+  }
+  .stepper button:hover{background:var(--bg-2);color:var(--gold)}
+  .stepper input{border:0!important;text-align:center;font-weight:700;padding:0!important}
+  .form-error{display:none;background:color-mix(in srgb,var(--berry) 12%,transparent);color:var(--berry);border-radius:12px;padding:12px 16px;font-size:.94rem;margin-bottom:18px;font-weight:600}
+  .form-error.show{display:block}
+  .demo-note{
+    display:flex;gap:12px;background:var(--bg-2);border:1px dashed var(--gold);
+    border-radius:14px;padding:16px 18px;font-size:.93rem;color:var(--ink-soft);margin-top:22px;
+  }
+  .demo-note svg{width:20px;height:20px;flex:none;color:var(--gold);margin-top:2px}
+  .resumen{
+    background:var(--green);color:#f3ecdc;border-radius:var(--radius);padding:34px;
+    position:sticky;top:104px;box-shadow:var(--shadow);
+  }
+  .resumen h3{font-size:1.6rem;margin-bottom:6px}
+  .resumen .sub{color:#d8cbab;font-size:.94rem;margin:0 0 24px}
+  .resumen dl{margin:0 0 26px;display:grid;gap:0}
+  .resumen .rrow{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(231,211,168,.22)}
+  .resumen dt{color:#d8cbab;font-size:.9rem}
+  .resumen dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+  .resumen .vacio{color:#b9ac8d;font-weight:500}
+  .resumen .btn{width:100%}
+  .resumen .ok{display:none;align-items:center;gap:9px;margin-top:16px;color:#bfe3c8;font-weight:600;font-size:.94rem}
+  .resumen .ok.show{display:flex}
+  .resumen .ok svg{width:19px;height:19px;flex:none}
+  @media (max-width:900px){
+    .encargo-grid{grid-template-columns:1fr;gap:34px}
+    .resumen{position:static}
+    form.encargo{padding:26px 22px}
+    .row2{grid-template-columns:1fr}
+  }
+
+  /* Reseñas + visita */
+  .visita{background:var(--bg-2)}
+  .visita-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column}
+  .rating{display:flex;align-items:center;gap:22px;margin:8px 0 14px}
+  .rating b{font-family:"Playfair Display",Georgia,serif;font-size:4.2rem;line-height:1}
+  .stars{display:flex;gap:3px;color:var(--gold)}
+  .stars svg{width:24px;height:24px}
+  .panel p{color:var(--ink-soft);margin:0 0 16px}
+  .panel .spacer{flex:1}
+  .info-list{list-style:none;margin:6px 0 24px;padding:0;display:grid;gap:18px}
+  .info-list li{display:flex;gap:14px;align-items:flex-start}
+  .info-list svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:2px}
+  .info-list b{display:block}
+  .info-list span{color:var(--ink-soft);font-size:.95rem}
+  .panel h3{font-size:1.7rem;font-weight:600;margin-bottom:8px}
+  @media (max-width:860px){.visita-grid{grid-template-columns:1fr}.panel{padding:28px 24px}}
+
+  /* FAQ */
+  .faq{max-width:820px;margin-inline:auto}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:22px 4px;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;font-weight:600;min-height:52px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:"Archivo",sans-serif;font-size:1.5rem;color:var(--gold);transition:transform .3s ease;flex:none}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--ink-soft);margin:0;padding:0 4px 24px;max-width:66ch}
+
+  /* Footer */
+  footer{background:var(--green-2);color:#e9dcbc;padding:64px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:flex-start;margin-bottom:44px}
+  footer .brand b{color:#fff}
+  .foot-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+  .foot-links a{text-decoration:none;font-weight:600;padding:8px 0;display:inline-block}
+  .foot-links a:hover{color:var(--gold-soft)}
+  .foot-legal{border-top:1px solid rgba(231,211,168,.22);padding-top:24px;font-size:.88rem;color:#bdb08e;display:grid;gap:8px}
+  .foot-legal p{margin:0}
+
+  /* Mobile CTA */
+  .mobile-cta{
+    position:fixed;left:16px;right:16px;z-index:49;display:none;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .mobile-cta .btn{width:100%;box-shadow:0 16px 40px rgba(13,39,30,.35)}
+  @media (max-width:760px){
+    section{padding:68px 0}
+    .mobile-cta{display:block}
+    body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="Confitería Madarro, inicio">
+      <b>Madarro</b><span>Confitería · Lugo · 1891</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#navidad">Navidad</a></li>
+      <li><a href="#encargo">Encargos</a></li>
+      <li><a href="#visitanos">Visítanos</a></li>
+    </ul>
+    <a class="btn btn-gold" href="#encargo">Encargar</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero" id="inicio">
+    <img class="hero-img" src="img/0.jpg" alt="Roscón de Reyes con fruta escarchada y almendra frente a una vitrina de tartas y pasteles" />
+    <div class="hero-in">
+      <span class="eyebrow">Confitería Madarro · Desde 1891</span>
+      <h1>El sabor de Lugo, <em>desde 1891</em></h1>
+      <p class="lead">En pleno centro histórico, junto a la Praza Maior y la muralla, seguimos elaborando las cañas, la corona de almendra y el roscón de Reyes que han acompañado a generaciones de lucenses.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#encargo">Encargar mi roscón
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#especialidades">Ver especialidades</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact">
+          <b>4,3
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+          </b>
+          <span>Cientos de reseñas</span>
+        </div>
+        <div class="fact"><b>1891</b><span>Año de fundación</span></div>
+        <div class="fact"><b>Rúa da Raíña 13</b><span>Centro histórico de Lugo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Cañas</span><span>Corona de almendra</span><span>Roscón de Reyes</span><span>Pastas de té</span><span>Tartas y milhojas</span><span>Desde 1891</span>
+    </div>
+  </div>
+
+  <!-- HISTORIA -->
+  <section id="historia">
+    <div class="wrap historia">
+      <div class="reveal">
+        <span class="eyebrow">Nuestra casa</span>
+        <h2>Una confitería de las de siempre, en el corazón de Lugo</h2>
+        <p>Fundada en <strong>1891</strong>, Confitería Madarro forma parte del paisaje dulce del centro histórico lucense, a un paso de la <strong>Praza Maior</strong> y de la muralla romana.</p>
+        <p>Aquí el mostrador se llena cada mañana de hojaldres recién hechos, y en Navidad el obrador trabaja sin pausa para que ningún roscón falte en la mesa de Reyes.</p>
+        <div class="stats">
+          <div class="stat"><b>1891</b><span>Fundación de la casa</span></div>
+          <div class="stat"><b>+130</b><span>Años de oficio</span></div>
+          <div class="stat"><b>4,3 ★</b><span>Valoración de clientes</span></div>
+        </div>
+      </div>
+      <figure class="historia-fig reveal" style="margin:0">
+        <img src="img/1.jpg" alt="Cañas de hojaldre rellenas de crema y coronas de almendra recién espolvoreadas con azúcar glas" loading="lazy" />
+        <figcaption><b>Cañas y corona de almendra</b><br />Los clásicos de la casa, recién hechos.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <section class="especialidades" id="especialidades">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Especialidades</span>
+        <h2>Lo que nos piden una y otra vez</h2>
+        <p>Cuatro clásicos que llevan décadas saliendo de nuestro obrador. Elige el tuyo y déjanos el encargo preparado en un minuto.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-img"><img src="img/2.jpg" alt="Cañas de hojaldre con crema junto a coronas cubiertas de almendra laminada" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">El clásico</span>
+            <h3>Cañas y corona de almendra</h3>
+            <p>Hojaldre crujiente relleno de crema y la corona dorada con almendra laminada. Si es tu primera visita, empieza por aquí.</p>
+            <button class="btn btn-green" type="button" data-producto="Cañas">Encargar cañas</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/3.jpg" alt="Porción de milhojas de crema y tarta de almendra servidas con café" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Para celebrar</span>
+            <h3>Tartas y milhojas</h3>
+            <p>Milhojas de crema, tartas de almendra y dulces de celebración para cumpleaños, comidas familiares y cualquier excusa buena.</p>
+            <button class="btn btn-green" type="button" data-producto="Tarta / milhojas">Encargar una tarta</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/4.jpg" alt="Caja de pastas de té y croissants con bombones, lista para regalar" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Para regalar</span>
+            <h3>Pastas de té</h3>
+            <p>Cajas surtidas de pastas finas, perfectas para acompañar el café o para quedar bien cuando vas de visita.</p>
+            <button class="btn btn-green" type="button" data-producto="Pastas de té">Encargar pastas</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/5.jpg" alt="Roscón de Reyes decorado con fruta escarchada, almendra y azúcar perlado" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Solo en Reyes</span>
+            <h3>Roscón de Reyes</h3>
+            <p>Lo elaboramos del 2 al 6 de enero, como manda la tradición. Encárgalo con tiempo y recógelo sin colas el día que elijas.</p>
+            <button class="btn btn-green" type="button" data-producto="Roscón de Reyes">Encargar roscón</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIDAD -->
+  <section class="navidad" id="navidad">
+    <div class="wrap navidad-grid">
+      <div class="reveal">
+        <span class="eyebrow">Campaña de Navidad</span>
+        <h2>Tu roscón de Reyes, <em>sin colas</em> y recién hecho</h2>
+        <p>Cada enero el obrador huele a azahar. Elaboramos el roscón del <strong>2 al 6 de enero</strong> y los encargos vuelan: déjalo reservado ahora y pasa a recogerlo cuando te venga bien.</p>
+        <div class="countdown" aria-label="Cuenta atrás para el día de Reyes">
+          <p class="cd-label" id="cdLabel">Cuenta atrás para el día de Reyes</p>
+          <div class="cd"><b id="cdD">–</b><span>Días</span></div>
+          <div class="cd"><b id="cdH">–</b><span>Horas</span></div>
+          <div class="cd"><b id="cdM">–</b><span>Minutos</span></div>
+          <div class="cd"><b id="cdS">–</b><span>Segundos</span></div>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Elaboración artesanal del 2 al 6 de enero</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Recogida en tienda, en Rúa da Raíña 13</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>También tartas y dulces para Nochebuena y Nochevieja</li>
+        </ul>
+        <a class="btn btn-gold" href="#encargo" data-producto-link="Roscón de Reyes">Reservar mi roscón
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="navidad-fig reveal">
+        <img src="img/6.jpg" alt="Vitrina navideña de confitería con un roscón de Reyes en primer plano" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ENCARGO -->
+  <section id="encargo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Encargos</span>
+        <h2>Deja tu encargo preparado</h2>
+        <p>Elige producto, cantidad y día de recogida. Te generamos el resumen al instante para que confirmarlo sea cuestión de segundos.</p>
+      </div>
+      <div class="encargo-grid">
+        <form class="encargo reveal" id="formEncargo" novalidate>
+          <div class="form-error" id="formError" role="alert"></div>
+          <div class="field">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: María García" />
+          </div>
+          <div class="field">
+            <label for="producto">Producto</label>
+            <select id="producto" name="producto">
+              <option>Roscón de Reyes</option>
+              <option>Cañas</option>
+              <option>Corona de almendra</option>
+              <option>Tarta / milhojas</option>
+              <option>Pastas de té</option>
+              <option>Otro encargo</option>
+            </select>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="cantidad">Cantidad</label>
+              <div class="stepper">
+                <button type="button" id="menos" aria-label="Quitar uno">−</button>
+                <input id="cantidad" name="cantidad" type="number" min="1" max="99" value="1" inputmode="numeric" />
+                <button type="button" id="mas" aria-label="Añadir uno">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fecha">Día de recogida</label>
+              <input id="fecha" name="fecha" type="date" />
+              <p class="hint" id="fechaHint">El roscón se elabora del 2 al 6 de enero.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notas">Notas <span style="font-weight:500;color:var(--ink-soft)">(opcional)</span></label>
+            <textarea id="notas" name="notas" placeholder="Ej.: relleno de nata, recoger por la mañana…"></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit" style="width:100%">Generar resumen del encargo</button>
+          <div class="demo-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>En la versión final, este botón enviaría el encargo por <strong>WhatsApp</strong> (o llamada) al número que confirme la casa, con el mensaje ya redactado. En esta propuesta genera el resumen para copiarlo.</span>
+          </div>
+        </form>
+
+        <aside class="resumen reveal" aria-live="polite">
+          <h3>Resumen de tu encargo</h3>
+          <p class="sub">Así llegaría el mensaje a la confitería.</p>
+          <dl>
+            <div class="rrow"><dt>Nombre</dt><dd id="rNombre" class="vacio">Sin indicar</dd></div>
+            <div class="rrow"><dt>Producto</dt><dd id="rProducto">Roscón de Reyes</dd></div>
+            <div class="rrow"><dt>Cantidad</dt><dd id="rCantidad">1</dd></div>
+            <div class="rrow"><dt>Recogida</dt><dd id="rFecha" class="vacio">Sin fecha</dd></div>
+            <div class="rrow"><dt>Notas</dt><dd id="rNotas" class="vacio">—</dd></div>
+          </dl>
+          <button class="btn btn-gold" type="button" id="copiar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            Copiar mensaje de encargo
+          </button>
+          <p class="ok" id="copiado">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            Mensaje copiado. Listo para enviar.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS + VISITA -->
+  <section class="visita" id="visitanos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Visítanos</span>
+        <h2>En la Rúa da Raíña, como desde 1891</h2>
+      </div>
+      <div class="visita-grid">
+        <div class="panel reveal">
+          <h3>Lo que dicen los clientes</h3>
+          <div class="rating">
+            <b>4,3</b>
+            <div>
+              <div class="stars" aria-label="Valoración de 4,3 sobre 5">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" opacity=".28" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+              </div>
+              <p style="margin:8px 0 0">Valoración media en directorios locales,<br />con <strong>cientos de reseñas</strong>.</p>
+            </div>
+          </div>
+          <p>Décadas de clientes que vuelven por las cañas, la corona de almendra y el roscón de cada enero. La mejor reseña es la cola de Reyes… que con el encargo anticipado te ahorras.</p>
+          <div class="spacer"></div>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Confiter%C3%ADa+Madarro+R%C3%BAa+da+Ra%C3%AD%C3%B1a+13+27001+Lugo" target="_blank" rel="noopener">Ver ficha y reseñas en Google Maps</a>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Dirección y horario</h3>
+          <ul class="info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <div><b>Rúa da Raíña 13, 27001 Lugo</b><span>Centro histórico, junto a la Praza Maior y la muralla.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              <div><b>Horario por confirmar</b><span>En esta propuesta demo el horario queda pendiente de confirmar con la casa antes de publicar la versión final.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+              <div><b>Encargos</b><span>Prepara tu pedido en el formulario y confírmalo en segundos. En la versión final, directo por WhatsApp o llamada.</span></div>
+            </li>
+          </ul>
+          <div class="spacer"></div>
+          <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Confiter%C3%ADa+Madarro+R%C3%BAa+da+Ra%C3%AD%C3%B1a+13+27001+Lugo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow" style="justify-content:center">Preguntas frecuentes</span>
+        <h2>Antes de encargar</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>¿Cuándo elaboráis el roscón de Reyes?</summary>
+          <p>Del 2 al 6 de enero, siguiendo la tradición de la casa. Te recomendamos encargarlo con antelación, porque en esos días la demanda es muy alta.</p>
+        </details>
+        <details>
+          <summary>¿Cómo hago un encargo?</summary>
+          <p>Completa el formulario de encargos con el producto, la cantidad y el día de recogida: la página genera el resumen del pedido al instante. En la versión final, ese resumen se enviaría por WhatsApp o se confirmaría por llamada al número que facilite la confitería.</p>
+        </details>
+        <details>
+          <summary>¿Dónde está la confitería?</summary>
+          <p>En Rúa da Raíña 13, 27001 Lugo, en pleno centro histórico, a pocos minutos de la Praza Maior y de la muralla. Tienes el enlace «Cómo llegar» en la sección Visítanos.</p>
+        </details>
+        <details>
+          <summary>¿Cuál es el horario de apertura?</summary>
+          <p>El horario está por confirmar en esta propuesta demo. En la versión final se publicará el horario oficial confirmado por la casa, incluidos los horarios especiales de Navidad y Reyes.</p>
+        </details>
+        <details>
+          <summary>¿Qué especialidades puedo encargar todo el año?</summary>
+          <p>Cañas, corona de almendra, pastas de té y tartas o milhojas para celebraciones. El roscón de Reyes es la especialidad de temporada, del 2 al 6 de enero.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#inicio" aria-label="Volver al inicio">
+        <b>Madarro</b><span>Confitería · Lugo · 1891</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#navidad">Navidad</a></li>
+        <li><a href="#encargo">Encargos</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="foot-legal">
+      <p><strong>Confitería Madarro</strong> · Rúa da Raíña 13, 27001 Lugo · Fundada en 1891.</p>
+      <p>Propuesta / demo no oficial, preparada como muestra de diseño. No es la página oficial de la confitería: horario, teléfono y canal de encargos quedan por confirmar con la casa. Imágenes ilustrativas del sector, sin derechos de terceros.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-gold" href="#encargo">Encargar ahora</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Nav state on scroll */
+  var nav = document.getElementById("nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* Marquee: duplicate track content for a seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Countdown to next Jan 6 (Día de Reyes) */
+  var cdD=document.getElementById("cdD"), cdH=document.getElementById("cdH"),
+      cdM=document.getElementById("cdM"), cdS=document.getElementById("cdS"),
+      cdLabel=document.getElementById("cdLabel");
+  function nextReyes(now){
+    var y = now.getFullYear();
+    var target = new Date(y, 0, 6, 23, 59, 59);
+    if (now > target) target = new Date(y + 1, 0, 6, 23, 59, 59);
+    return target;
+  }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var now = new Date();
+    var target = nextReyes(now);
+    var diff = Math.max(0, target - now);
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    cdD.textContent = d; cdH.textContent = pad(h);
+    cdM.textContent = pad(m); cdS.textContent = pad(s);
+    cdLabel.textContent = "Cuenta atrás para el día de Reyes · 6 de enero de " + target.getFullYear();
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* Order form */
+  var form = document.getElementById("formEncargo");
+  var nombre = document.getElementById("nombre");
+  var producto = document.getElementById("producto");
+  var cantidad = document.getElementById("cantidad");
+  var fecha = document.getElementById("fecha");
+  var notas = document.getElementById("notas");
+  var errorBox = document.getElementById("formError");
+  var copiado = document.getElementById("copiado");
+
+  var rNombre=document.getElementById("rNombre"), rProducto=document.getElementById("rProducto"),
+      rCantidad=document.getElementById("rCantidad"), rFecha=document.getElementById("rFecha"),
+      rNotas=document.getElementById("rNotas");
+
+  /* Default pickup date: next Jan 5 if still ahead this season, else tomorrow */
+  (function setDefaultDate(){
+    var now = new Date();
+    var jan5 = new Date(now.getFullYear(), 0, 5);
+    if (now > new Date(now.getFullYear(), 0, 6, 23, 59)) jan5 = new Date(now.getFullYear() + 1, 0, 5);
+    var inSeason = (now.getMonth() === 11) || (now.getMonth() === 0 && now.getDate() <= 6);
+    var def = inSeason ? jan5 : new Date(now.getTime() + 86400000);
+    fecha.value = def.toISOString().slice(0, 10);
+    fecha.min = now.toISOString().slice(0, 10);
+  })();
+
+  function fmtFecha(v){
+    if (!v) return "";
+    var p = v.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  function clampCantidad(){
+    var n = parseInt(cantidad.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 99) n = 99;
+    cantidad.value = n;
+    return n;
+  }
+  function render(){
+    var n = nombre.value.trim();
+    rNombre.textContent = n || "Sin indicar";
+    rNombre.classList.toggle("vacio", !n);
+    rProducto.textContent = producto.value;
+    rCantidad.textContent = clampCantidad();
+    var f = fmtFecha(fecha.value);
+    rFecha.textContent = f || "Sin fecha";
+    rFecha.classList.toggle("vacio", !f);
+    var nt = notas.value.trim();
+    rNotas.textContent = nt || "—";
+    rNotas.classList.toggle("vacio", !nt);
+  }
+  [nombre, producto, cantidad, fecha, notas].forEach(function(el){
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  document.getElementById("menos").addEventListener("click", function(){
+    cantidad.value = Math.max(1, clampCantidad() - 1); render();
+  });
+  document.getElementById("mas").addEventListener("click", function(){
+    cantidad.value = Math.min(99, clampCantidad() + 1); render();
+  });
+
+  function mensaje(){
+    var lines = [
+      "Hola, quiero hacer un encargo en Confitería Madarro:",
+      "• Producto: " + producto.value,
+      "• Cantidad: " + clampCantidad(),
+      "• Día de recogida: " + (fmtFecha(fecha.value) || "por concretar")
+    ];
+    if (nombre.value.trim()) lines.push("• Nombre: " + nombre.value.trim());
+    if (notas.value.trim()) lines.push("• Notas: " + notas.value.trim());
+    lines.push("¡Gracias!");
+    return lines.join("\n");
+  }
+
+  function validar(){
+    if (!nombre.value.trim()) return "Indica tu nombre para poder preparar el encargo a tu nombre.";
+    if (!fecha.value) return "Elige el día de recogida.";
+    var hoy = new Date(); hoy.setHours(0,0,0,0);
+    var p = fecha.value.split("-");
+    var elegida = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (elegida < hoy) return "El día de recogida no puede ser una fecha pasada.";
+    return "";
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = validar();
+    if (err){
+      errorBox.textContent = err;
+      errorBox.classList.add("show");
+      (nombre.value.trim() ? fecha : nombre).focus();
+      return;
+    }
+    errorBox.classList.remove("show");
+    render();
+    document.querySelector(".resumen").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  document.getElementById("copiar").addEventListener("click", function(){
+    var err = validar();
+    if (err){
+      errorBox.textContent = err;
+      errorBox.classList.add("show");
+      form.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    errorBox.classList.remove("show");
+    var texto = mensaje();
+    function done(){
+      copiado.classList.add("show");
+      setTimeout(function(){ copiado.classList.remove("show"); }, 4000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+
+  /* Product preselect buttons */
+  function preselect(value){
+    for (var i = 0; i < producto.options.length; i++){
+      if (producto.options[i].value === value){ producto.selectedIndex = i; break; }
+    }
+    render();
+    document.getElementById("encargo").scrollIntoView({behavior:"smooth"});
+  }
+  document.querySelectorAll("[data-producto]").forEach(function(btn){
+    btn.addEventListener("click", function(){ preselect(btn.getAttribute("data-producto")); });
+  });
+  document.querySelectorAll("[data-producto-link]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      preselect(a.getAttribute("data-producto-link"));
+    });
+  });
+
+  render();
+})();
+</script>
+
+<style>#demo-bar{position:fixed;inset:auto 0 0 0;z-index:99999;background:#111827;color:#fbbf24;
+font:600 14px system-ui,sans-serif;text-align:center;padding:10px 14px;border-top:2px solid #f59e0b}
+body{padding-bottom:52px!important}</style>
+<div id="demo-bar">DEMO NO OFICIAL · Versión limitada de portafolio · Los formularios no envían datos</div>
+<script>
+document.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();
+alert('Demo limitada: este formulario no envía datos.');},true);
+document.querySelectorAll('a[href^="https://wa.me"],a[href^="tel:"],a[href^="mailto:"]').forEach(a=>{
+a.removeAttribute('href');a.style.cursor='not-allowed';a.title='Desactivado en la demo';});
+</script>
+</body>
+</html>

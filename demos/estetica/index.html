@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Pink Nails, centro de estética y masajes en Rúa Nova 109, Lugo. Especialistas en manos y pies: manicura, pedicura, depilación láser SHR, tratamientos faciales y masajes. Reserva tu cita. Propuesta demo no oficial." />
+<link rel="icon" href="data:," />
+<title>Pink Nails · Estética y masajes en Lugo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#fdf7f5; --bg-2:#f9ecec; --surface:#fffcfb;
+    --ink:#33202a; --ink-soft:#7a5c68;
+    --rose:#8e2a4e; --rose-2:#6d1e3b; --pink:#d96b8f; --pink-soft:#f4c9d6;
+    --gold:#b98a3c; --line:#eed9de; --field:#ffffff;
+    --shadow:0 24px 60px rgba(142,42,78,.14); --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1016; --bg-2:#26141e; --surface:#2c1822;
+      --ink:#f7e9ee; --ink-soft:#c9a7b4;
+      --rose:#7c2444; --rose-2:#5c1832; --pink:#e58aa9; --pink-soft:#8a5570;
+      --gold:#d3a856; --line:#472635; --field:#221219;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button,select,summary,input:not([type="checkbox"]){min-height:44px}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--pink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:52px;padding:14px 26px;border-radius:999px;border:1px solid transparent;
+    font-weight:700;font-size:.98rem;text-decoration:none;cursor:pointer;text-align:center;
+    transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-rose{background:var(--rose);color:#fff}
+  .btn-rose:hover{background:var(--rose-2)}
+  .btn-gold{background:var(--gold);color:#1d1503}
+  .btn-gold:hover{background:#cda050}
+  .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2)}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--pink);color:var(--rose)}
+  .btn-wa{background:#1faa55;color:#fff}
+  .btn-wa:hover{background:#178a45}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s ease,box-shadow .3s ease,color .3s ease;color:#fff}
+  .nav.scrolled{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);box-shadow:0 10px 34px rgba(109,30,59,.14);backdrop-filter:blur(12px)}
+  .nav-in{display:flex;align-items:center;gap:28px;padding:16px 0}
+  .brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;margin-right:auto}
+  .brand b{font-family:"Playfair Display",Georgia,serif;font-size:1.55rem;font-weight:700}
+  .brand b em{font-style:italic;color:var(--pink-soft)}
+  .nav.scrolled .brand b em{color:var(--pink)}
+  .brand span{font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.85;margin-top:4px}
+  .nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 2px;opacity:.94}
+  .nav-links a:hover{color:var(--pink-soft)}
+  .nav.scrolled .nav-links a:hover{color:var(--rose)}
+  .nav .btn{min-height:46px;padding:10px 20px}
+  @media (max-width:900px){.nav-links{display:none}}
+
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--rose-2)}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;animation:heroZoom 14s ease-out both}
+  @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,12,32,.55) 0%,rgba(60,12,32,.08) 34%,rgba(60,12,32,.30) 58%,rgba(48,8,25,.92) 100%)}
+  .hero-in{position:relative;z-index:2;padding:150px 0 54px;width:min(1180px,100% - 40px);margin-inline:auto}
+  .hero .eyebrow{color:var(--pink-soft)}
+  .hero .eyebrow::before{background:var(--pink-soft)}
+  .hero h1{font-size:clamp(2.9rem,7.2vw,5.6rem);font-weight:600;max-width:14ch;margin:18px 0 20px;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:var(--pink-soft)}
+  .hero p.lead{font-size:clamp(1.05rem,2vw,1.28rem);max-width:58ch;margin:0 0 32px;color:#fbeef3}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:42px}
+  .hero-facts{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.28);padding-top:22px}
+  .fact{padding-right:34px;margin-right:34px;border-right:1px solid rgba(255,255,255,.22)}
+  .fact:last-child{border-right:0;margin-right:0;padding-right:0}
+  .fact b{display:flex;align-items:center;gap:7px;font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;font-weight:700}
+  .fact b svg{width:19px;height:19px;color:var(--pink-soft)}
+  .fact span{display:block;font-size:.82rem;letter-spacing:.06em;color:#f3dbe4;margin-top:2px}
+  @media (max-width:640px){
+    .brand span{font-size:.58rem;letter-spacing:.2em;white-space:nowrap}
+    .hero .eyebrow{font-size:.66rem;letter-spacing:.15em}
+    .hero-in{padding-top:120px;padding-bottom:118px}
+    .fact{padding-right:18px;margin-right:18px}
+    .fact:last-child{display:none}
+    .fact b{font-size:1.25rem}
+    .hero-ctas .btn{flex:1 1 auto}
+  }
+
+  .marquee{background:var(--rose);color:#fbe3ec;overflow:hidden;padding:14px 0}
+  .marquee-track{display:flex;width:max-content;animation:scrollX 36s linear infinite}
+  .marquee span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.12rem;padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:52px}
+  .marquee span::after{content:"✦";font-style:normal;font-size:.7rem;color:var(--pink-soft)}
+  @keyframes scrollX{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
+
+  section{padding:96px 0}
+  .sec-head{max-width:720px;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:600;margin:16px 0 14px;text-wrap:balance}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1.06rem}
+  .reveal.in{animation:rise .8s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.reveal.in{animation:none}}
+
+  .centro{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .centro h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:600;margin:16px 0 18px;text-wrap:balance}
+  .centro p{color:var(--ink-soft);margin:0 0 16px}
+  .centro p strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .stat{border-top:2px solid var(--pink);padding-top:14px}
+  .stat b{font-family:"Playfair Display",Georgia,serif;font-size:2rem;display:block;line-height:1}
+  .stat span{font-size:.86rem;color:var(--ink-soft)}
+  .centro-fig{position:relative;margin:0}
+  .centro-fig img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+  .centro-fig figcaption{position:absolute;left:18px;bottom:18px;background:rgba(76,16,40,.88);color:#fbeef3;padding:12px 18px;border-radius:14px;font-size:.9rem;backdrop-filter:blur(6px);max-width:calc(100% - 36px)}
+  .centro-fig figcaption b{font-family:"Playfair Display",Georgia,serif}
+  @media (max-width:900px){.centro{grid-template-columns:1fr;gap:40px}.centro-fig img{aspect-ratio:16/11}}
+
+  .servicios{background:var(--bg-2)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 34px rgba(142,42,78,.07)}
+  .card-img{overflow:hidden;aspect-ratio:16/10}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .card:hover .card-img img{transform:scale(1.05)}
+  .card-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+  .card-tag{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+  .card h3{font-size:1.55rem;font-weight:600;margin:10px 0}
+  .card p{color:var(--ink-soft);margin:0 0 22px;flex:1}
+  .card .btn{align-self:flex-start;min-height:48px}
+  @media (max-width:1020px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:680px){.cards{grid-template-columns:1fr}}
+
+  .navidad{background:var(--rose-2);color:#fbeef3;position:relative;overflow:hidden}
+  .navidad::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;background:radial-gradient(720px 420px at 88% -10%,rgba(185,138,60,.35),transparent 62%),radial-gradient(560px 380px at -8% 108%,rgba(217,107,143,.35),transparent 60%)}
+  .navidad .wrap{position:relative}
+  .navidad .eyebrow{color:var(--pink-soft)}
+  .navidad .eyebrow::before{background:var(--pink-soft)}
+  .navidad-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .navidad h2{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:600;margin:16px 0 18px;text-wrap:balance}
+  .navidad h2 em{font-style:italic;color:var(--pink-soft)}
+  .navidad p{color:#f0d3de;margin:0 0 18px}
+  .navidad ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+  .navidad li{display:flex;gap:12px;align-items:flex-start;color:#fbe9f0}
+  .navidad li svg{width:20px;height:20px;flex:none;color:var(--pink-soft);margin-top:3px}
+  .countdown{display:flex;gap:12px;margin:0 0 30px;flex-wrap:wrap}
+  .cd{background:rgba(255,255,255,.07);border:1px solid rgba(244,201,214,.35);border-radius:16px;padding:12px 0;width:84px;text-align:center}
+  .cd b{font-family:"Playfair Display",Georgia,serif;font-size:1.9rem;display:block;line-height:1}
+  .cd span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#ecc9d6}
+  .cd-label{width:100%;font-size:.88rem;color:#ecc9d6;margin:0 0 2px}
+  .navidad-fig{margin:0}
+  .navidad-fig img{border-radius:var(--radius);aspect-ratio:4/3.4;object-fit:cover;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .navidad-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  @media (max-width:900px){.navidad-grid{grid-template-columns:1fr;gap:40px}}
+
+  .reserva-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  form.reserva{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+  .field input,.field select,.field textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font-size:1rem;min-height:52px}
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:var(--pink)}
+  .field .hint{font-size:.85rem;color:var(--ink-soft);margin-top:6px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .form-error{display:none;background:color-mix(in srgb,var(--rose) 10%,transparent);color:var(--rose);border-radius:12px;padding:12px 16px;font-size:.94rem;margin-bottom:18px;font-weight:600}
+  .form-error.show{display:block}
+  .demo-note{display:flex;gap:12px;background:var(--bg-2);border:1px dashed var(--pink);border-radius:14px;padding:16px 18px;font-size:.93rem;color:var(--ink-soft);margin-top:22px}
+  .demo-note svg{width:20px;height:20px;flex:none;color:var(--pink);margin-top:2px}
+  .resumen{background:var(--rose);color:#fbeef3;border-radius:var(--radius);padding:34px;position:sticky;top:104px;box-shadow:var(--shadow)}
+  .resumen h3{font-size:1.6rem;margin-bottom:6px}
+  .resumen .sub{color:#f0c9d8;font-size:.94rem;margin:0 0 24px}
+  .resumen dl{margin:0 0 26px}
+  .resumen .rrow{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(244,201,214,.25)}
+  .resumen dt{color:#f0c9d8;font-size:.9rem}
+  .resumen dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+  .resumen .vacio{color:#dda9be;font-weight:500}
+  .resumen .btn{width:100%}
+  .resumen .btn + .btn{margin-top:12px}
+  .resumen .ok{display:none;align-items:center;gap:9px;margin-top:16px;color:#bfe3c8;font-weight:600;font-size:.94rem}
+  .resumen .ok.show{display:flex}
+  .resumen .ok svg{width:19px;height:19px;flex:none}
+  @media (max-width:900px){
+    .reserva-grid{grid-template-columns:1fr;gap:34px}
+    .resumen{position:static}
+    form.reserva{padding:26px 22px}
+    .row2{grid-template-columns:1fr}
+  }
+
+  .visita{background:var(--bg-2)}
+  .visita-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column}
+  .rating{display:flex;align-items:center;gap:22px;margin:8px 0 14px;flex-wrap:wrap}
+  .rating b{font-family:"Playfair Display",Georgia,serif;font-size:4.2rem;line-height:1}
+  .stars{display:flex;gap:3px;color:var(--gold)}
+  .stars svg{width:24px;height:24px}
+  .panel p{color:var(--ink-soft);margin:0 0 16px}
+  .panel .spacer{flex:1}
+  .panel h3{font-size:1.7rem;font-weight:600;margin-bottom:8px}
+  .info-list{list-style:none;margin:6px 0 24px;padding:0;display:grid;gap:18px}
+  .info-list li{display:flex;gap:14px;align-items:flex-start}
+  .info-list svg{width:22px;height:22px;flex:none;color:var(--pink);margin-top:2px}
+  .info-list b{display:block}
+  .info-list span{color:var(--ink-soft);font-size:.95rem}
+  .info-list a{font-weight:700;text-decoration:none}
+  .info-list a:hover{color:var(--rose)}
+  .hours{width:100%;border-collapse:collapse;margin:4px 0 24px;font-size:.97rem}
+  .hours th,.hours td{padding:10px 2px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .hours th{font-weight:600}
+  .hours td{text-align:right;color:var(--ink-soft)}
+  .hours tr.today th,.hours tr.today td{color:var(--rose);font-weight:700}
+  .status{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.94rem;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;margin-bottom:20px;align-self:flex-start}
+  .status i{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+  .status.open i{background:#2e9e5b}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:12px}
+  @media (max-width:860px){.visita-grid{grid-template-columns:1fr}.panel{padding:28px 24px}}
+
+  .faq{max-width:820px;margin-inline:auto}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;font-weight:600;min-height:52px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:"Archivo",sans-serif;font-size:1.5rem;color:var(--pink);transition:transform .3s ease;flex:none}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--ink-soft);margin:0;padding:0 4px 24px;max-width:66ch}
+
+  footer{background:#3d0f24;color:#f3dbe4;padding:64px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:flex-start;margin-bottom:44px}
+  footer .brand b{color:#fff}
+  .foot-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+  .foot-links a{text-decoration:none;font-weight:600;padding:8px 0;display:inline-block}
+  .foot-links a:hover{color:var(--pink-soft)}
+  .foot-legal{border-top:1px solid rgba(244,201,214,.22);padding-top:24px;font-size:.88rem;color:#cfa3b5;display:grid;gap:8px}
+  .foot-legal p{margin:0}
+
+  .mobile-cta{position:fixed;left:16px;right:16px;z-index:49;display:none;gap:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .mobile-cta .btn{flex:1;box-shadow:0 16px 40px rgba(109,30,59,.35);padding-inline:14px}
+  @media (max-width:760px){
+    section{padding:68px 0}
+    .mobile-cta{display:flex}
+    body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="Pink Nails, inicio">
+      <b>Pink <em>Nails</em></b><span>Estética · Lugo</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#navidad">Navidad</a></li>
+      <li><a href="#reserva">Reserva</a></li>
+      <li><a href="#visitanos">Visítanos</a></li>
+    </ul>
+    <a class="btn btn-rose" href="#reserva">Reservar cita</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <img class="hero-img" src="img/0.jpg" alt="Manos cuidadas con manicura natural en tonos rosas" />
+    <div class="hero-in">
+      <span class="eyebrow">Centro de estética y masajes · Rúa Nova 109, Lugo</span>
+      <h1>Manos y pies que se notan, <em>sin salir de Lugo</em></h1>
+      <p class="lead">Especialistas en manos y pies, depilación láser SHR, tratamientos faciales y masajes. Reserva tu cita en menos de un minuto y ven a desconectar.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-rose" href="#reserva">Reservar cita</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact">
+          <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>4,9</b>
+          <span>41 reseñas en Google</span>
+        </div>
+        <div class="fact">
+          <b>4,9</b>
+          <span>46 valoraciones en AgendaPro</span>
+        </div>
+        <div class="fact">
+          <b>Rúa Nova 109</b>
+          <span>27001 Lugo, centro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Manicura</span><span>Pedicura</span><span>Depilación láser SHR</span><span>Tratamientos faciales</span><span>Masajes</span><span>Tarjeta regalo</span>
+      <span>Manicura</span><span>Pedicura</span><span>Depilación láser SHR</span><span>Tratamientos faciales</span><span>Masajes</span><span>Tarjeta regalo</span>
+    </div>
+  </div>
+
+  <section id="centro">
+    <div class="wrap centro reveal">
+      <div>
+        <span class="eyebrow">Tu centro en Lugo</span>
+        <h2>Especialistas en manos y pies, y en que salgas renovada</h2>
+        <p>En <strong>Pink Nails</strong>, en plena Rúa Nova, cuidamos tus manos y tus pies con detalle, y completamos el ritual con <strong>depilación láser SHR Xn Innova Pro</strong>, tratamientos faciales y masajes para soltar el día.</p>
+        <p>Reserva desde el móvil eligiendo servicio, día y hora: te preparamos el resumen y lo confirmas por WhatsApp o teléfono, sin esperas.</p>
+        <div class="stats">
+          <div class="stat"><b>4,9</b><span>Valoración media de clientas</span></div>
+          <div class="stat"><b>5</b><span>Servicios especializados</span></div>
+          <div class="stat"><b>6 días</b><span>Abiertos de lunes a sábado</span></div>
+        </div>
+      </div>
+      <figure class="centro-fig">
+        <img src="img/1.jpg" alt="Manicura profesional en un centro de estética" loading="lazy" />
+        <figcaption><b>Pink Nails</b> · Rúa Nova 109, 27001 Lugo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Servicios</span>
+        <h2>Elige tu momento</h2>
+        <p>Precios a consultar en el centro según el servicio y la zona. Pulsa «Reservar» y el formulario queda listo con tu elección.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-img"><img src="img/2.jpg" alt="Aplicación de esmalte en una manicura profesional" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Manos</span>
+            <h3>Manicura</h3>
+            <p>Nuestra especialidad: uñas cuidadas, forma perfecta y acabado impecable para el día a día o para una ocasión especial.</p>
+            <button class="btn btn-line" type="button" data-servicio="Manicura">Reservar manicura</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/3.jpg" alt="Cuidado y masaje de pies durante una pedicura" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Pies</span>
+            <h3>Pedicura</h3>
+            <p>Pies suaves y descansados, con el cuidado completo que merecen. Ideal antes de una celebración… o porque sí.</p>
+            <button class="btn btn-line" type="button" data-servicio="Pedicura">Reservar pedicura</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/4.jpg" alt="Uñas rosas sobre fondo rosa, imagen del centro" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Tecnología SHR</span>
+            <h3>Depilación láser SHR</h3>
+            <p>Depilación láser SHR Xn Innova Pro, rápida y progresiva. Consúltanos tu zona y te orientamos sin compromiso.</p>
+            <button class="btn btn-line" type="button" data-servicio="Depilación láser SHR">Reservar láser SHR</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/5.jpg" alt="Tratamiento facial relajante con mascarilla" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Rostro</span>
+            <h3>Tratamientos faciales</h3>
+            <p>Limpieza, hidratación y luminosidad para tu piel, con un rato de calma que se nota por fuera y por dentro.</p>
+            <button class="btn btn-line" type="button" data-servicio="Tratamiento facial">Reservar facial</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/6.jpg" alt="Masaje relajante con aceite en camilla" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Relax</span>
+            <h3>Masajes</h3>
+            <p>Suelta tensiones y recarga energía con un masaje a tu medida. El plan perfecto para terminar la semana.</p>
+            <button class="btn btn-line" type="button" data-servicio="Masaje">Reservar masaje</button>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-img"><img src="img/7.jpg" alt="Manos con manicura de invierno sobre punto blanco" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="card-tag">Para regalar</span>
+            <h3>Tarjeta regalo</h3>
+            <p>Regala un momento Pink Nails: manicura, masaje o el servicio que elija. Consúltanos y la preparamos a tu gusto.</p>
+            <button class="btn btn-line" type="button" data-servicio="Tarjeta regalo">Pedir tarjeta regalo</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="navidad" id="navidad">
+    <div class="wrap navidad-grid">
+      <div class="reveal">
+        <span class="eyebrow">Campaña de Navidad</span>
+        <h2>Estas fiestas, regala <em>un momento para ella</em></h2>
+        <p>Entre cenas, compras y visitas, el mejor regalo es una hora de calma. Reserva tu cita de Navidad con tiempo o sorprende con nuestra tarjeta regalo.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Tarjeta regalo para cualquier servicio del centro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Manicura y pedicura listas para las celebraciones</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reserva en menos de un minuto desde el móvil</li>
+        </ul>
+        <div class="countdown" id="countdown" aria-label="Cuenta atrás para Navidad">
+          <p class="cd-label">Faltan para Navidad:</p>
+          <div class="cd"><b id="cd-d">–</b><span>Días</span></div>
+          <div class="cd"><b id="cd-h">–</b><span>Horas</span></div>
+          <div class="cd"><b id="cd-m">–</b><span>Min</span></div>
+          <div class="cd"><b id="cd-s">–</b><span>Seg</span></div>
+        </div>
+        <div class="navidad-ctas">
+          <button class="btn btn-gold" type="button" data-servicio="Tarjeta regalo">Quiero una tarjeta regalo</button>
+          <a class="btn btn-ghost" href="#reserva">Reservar mi cita</a>
+        </div>
+      </div>
+      <figure class="navidad-fig reveal">
+        <img src="img/8.jpg" alt="Manos elegantes con manicura oscura de fiesta" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <section id="reserva">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Reserva tu cita</span>
+        <h2>En menos de un minuto</h2>
+        <p>Elige servicio, día y hora. Te generamos el resumen al instante para confirmarlo por WhatsApp o copiarlo y enviarlo como prefieras.</p>
+      </div>
+      <div class="reserva-grid">
+        <form class="reserva" id="form-reserva" novalidate>
+          <div class="form-error" id="form-error" role="alert"></div>
+          <div class="field">
+            <label for="f-servicio">Servicio</label>
+            <select id="f-servicio" required>
+              <option value="">Elige un servicio…</option>
+              <option>Manicura</option>
+              <option>Pedicura</option>
+              <option>Depilación láser SHR</option>
+              <option>Tratamiento facial</option>
+              <option>Masaje</option>
+              <option>Tarjeta regalo</option>
+              <option>Otro / consultar</option>
+            </select>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-fecha">Día</label>
+              <input type="date" id="f-fecha" required />
+              <p class="hint">De lunes a sábado. Domingo cerrado.</p>
+            </div>
+            <div class="field">
+              <label for="f-hora">Hora preferida</label>
+              <select id="f-hora" required>
+                <option value="">Elige una hora…</option>
+                <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>
+                <option>12:00</option><option>12:30</option><option>13:00</option>
+                <option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option>
+                <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
+              </select>
+              <p class="hint">Sujeta a disponibilidad del centro.</p>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-nombre">Tu nombre</label>
+              <input type="text" id="f-nombre" autocomplete="name" placeholder="Ej.: María" required />
+            </div>
+            <div class="field">
+              <label for="f-telefono">Tu teléfono</label>
+              <input type="tel" id="f-telefono" autocomplete="tel" placeholder="Ej.: 600 000 000" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-notas">Notas (opcional)</label>
+            <textarea id="f-notas" placeholder="Ej.: es para un regalo, prefiero tonos naturales…"></textarea>
+          </div>
+          <button class="btn btn-rose" type="submit" style="width:100%">Generar resumen de mi cita</button>
+          <div class="demo-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span><strong>Demo:</strong> este formulario genera tu resumen en esta página, sin enviar datos a ningún servidor. La confirmación real se hace por WhatsApp o teléfono con el centro.</span>
+          </div>
+        </form>
+
+        <aside class="resumen" aria-live="polite">
+          <h3>Tu cita</h3>
+          <p class="sub">Resumen en directo de tu reserva en Pink Nails, Rúa Nova 109 (Lugo).</p>
+          <dl>
+            <div class="rrow"><dt>Servicio</dt><dd id="r-servicio" class="vacio">Sin elegir</dd></div>
+            <div class="rrow"><dt>Día</dt><dd id="r-fecha" class="vacio">Sin elegir</dd></div>
+            <div class="rrow"><dt>Hora</dt><dd id="r-hora" class="vacio">Sin elegir</dd></div>
+            <div class="rrow"><dt>Nombre</dt><dd id="r-nombre" class="vacio">—</dd></div>
+            <div class="rrow"><dt>Teléfono</dt><dd id="r-telefono" class="vacio">—</dd></div>
+          </dl>
+          <a class="btn btn-wa" id="btn-whatsapp" href="#" data-demo-disabled="1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2z"/></svg>
+            Confirmar por WhatsApp
+          </a>
+          <button class="btn btn-ghost" id="btn-copiar" type="button">Copiar resumen</button>
+          <p class="ok" id="copiado-ok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Resumen copiado. Pégalo donde quieras.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="visitanos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Visítanos</span>
+        <h2>En el centro de Lugo</h2>
+        <p>Estamos en Rúa Nova 109. Pásate, llámanos o escríbenos: te atendemos de lunes a sábado.</p>
+      </div>
+      <div class="visita-grid">
+        <div class="panel reveal">
+          <h3>Lo que dicen nuestras clientas</h3>
+          <div class="rating">
+            <b>4,9</b>
+            <div>
+              <div class="stars" aria-label="4,9 de 5 estrellas">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+              </div>
+              <p style="margin:6px 0 0">41 reseñas en Google · 4,9 también en AgendaPro (46 valoraciones)</p>
+            </div>
+          </div>
+          <p>Manos y pies impecables, trato cercano y un rato de desconexión en pleno centro. Gracias por vuestra confianza.</p>
+          <div class="spacer"></div>
+          <div class="panel-actions">
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Pink+Nails+R%C3%BAa+Nova+109+27001+Lugo" target="_blank" rel="noopener">Ver ficha y reseñas en Google Maps</a>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Horario y contacto</h3>
+          <p class="status" id="estado"><i></i><span id="estado-texto">Consultando horario…</span></p>
+          <table class="hours" id="tabla-horario">
+            <tr data-dia="1"><th>Lunes</th><td>16:00 – 20:00</td></tr>
+            <tr data-dia="2"><th>Martes</th><td>10:00 – 13:30 · 16:00 – 20:00</td></tr>
+            <tr data-dia="3"><th>Miércoles</th><td>10:00 – 13:30 · 16:00 – 20:00</td></tr>
+            <tr data-dia="4"><th>Jueves</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="5"><th>Viernes</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="6"><th>Sábado</th><td>10:00 – 14:00</td></tr>
+            <tr data-dia="0"><th>Domingo</th><td>Cerrado</td></tr>
+          </table>
+          <p style="font-size:.88rem">Horario a confirmar en el centro en festivos y campaña de Navidad.</p>
+          <ul class="info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><b>Rúa Nova 109, 27001 Lugo</b><span>Centro de estética y masajes</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              <div><b><a href="#" data-demo-disabled="1">982 24 04 18</a> · <a href="#" data-demo-disabled="1">622 17 08 47</a></b><span>Llámanos o escríbenos por WhatsApp</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <div><b><a href="#" data-demo-disabled="1">lugopinknails@gmail.com</a></b><span>Para consultas y tarjeta regalo</span></div>
+            </li>
+          </ul>
+          <div class="panel-actions">
+            <a class="btn btn-rose" href="https://www.google.com/maps/search/?api=1&amp;query=Pink+Nails+R%C3%BAa+Nova+109+27001+Lugo" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-line" href="#" data-demo-disabled="1">Llamar ahora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Antes de tu cita</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>¿Cómo reservo una cita?</summary>
+          <p>Elige servicio, día y hora en el formulario de esta página y confirma el resumen por WhatsApp al 622 17 08 47, o llámanos al 982 24 04 18. Te confirmamos la disponibilidad lo antes posible.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta cada servicio?</summary>
+          <p>Los precios se consultan en el centro según el servicio y, en depilación láser, según la zona. Escríbenos o llámanos y te informamos sin compromiso antes de reservar.</p>
+        </details>
+        <details>
+          <summary>¿La depilación láser SHR duele?</summary>
+          <p>La tecnología SHR Xn Innova Pro trabaja de forma progresiva y suele resultar muy llevadera. En tu primera visita valoramos tu piel y te explicamos el proceso y las sesiones orientativas.</p>
+        </details>
+        <details>
+          <summary>¿Puedo regalar un servicio?</summary>
+          <p>Sí: preparamos tarjeta regalo para manicura, pedicura, masaje o el servicio que elijas. Pídela desde el formulario o por teléfono y la dejamos lista para recoger.</p>
+        </details>
+        <details>
+          <summary>¿Dónde estáis y cuándo abrís?</summary>
+          <p>Estamos en Rúa Nova 109, 27001 Lugo. Abrimos de lunes a sábado: lunes de 16:00 a 20:00; martes y miércoles de 10:00 a 13:30 y de 16:00 a 20:00; jueves y viernes de 10:00 a 20:00; sábado de 10:00 a 14:00. Domingo cerrado. Horario a confirmar en festivos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="#inicio" aria-label="Pink Nails, inicio">
+        <b>Pink <em>Nails</em></b><span>Estética · Lugo</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#navidad">Navidad</a></li>
+        <li><a href="#reserva">Reserva</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+        <li><a href="#" data-demo-disabled="1">982 24 04 18</a></li>
+      </ul>
+    </div>
+    <div class="foot-legal">
+      <p>Pink Nails · Rúa Nova 109, 27001 Lugo · 982 24 04 18 · 622 17 08 47 · lugopinknails@gmail.com</p>
+      <p>Propuesta/demo no oficial preparada por ORKIVA para mostrar cómo podría verse la página del centro. Fotografías ilustrativas de banco de imágenes libre; no son fotografías del centro. Horario a confirmar.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-rose" href="#reserva">Reservar cita</a>
+  <a class="btn btn-line" href="#" data-demo-disabled="1" style="background:var(--surface)">Llamar</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var nav = document.getElementById("nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  // Cuenta atrás Navidad
+  function tickCountdown(){
+    var now = new Date();
+    var target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
+    if (now > target) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
+    var diff = Math.max(0, target - now);
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    document.getElementById("cd-d").textContent = d;
+    document.getElementById("cd-h").textContent = h;
+    document.getElementById("cd-m").textContent = m;
+    document.getElementById("cd-s").textContent = s;
+  }
+  tickCountdown(); setInterval(tickCountdown, 1000);
+
+  // Horario: destacar hoy y estado abierto/cerrado
+  var HORARIO = {0:[],1:[[16,20]],2:[[10,13.5],[16,20]],3:[[10,13.5],[16,20]],4:[[10,20]],5:[[10,20]],6:[[10,14]]};
+  var hoy = new Date();
+  document.querySelectorAll("#tabla-horario tr").forEach(function(tr){
+    if (parseInt(tr.getAttribute("data-dia"),10) === hoy.getDay()) tr.classList.add("today");
+  });
+  function estadoActual(){
+    var ahora = new Date();
+    var hora = ahora.getHours() + ahora.getMinutes()/60;
+    var tramos = HORARIO[ahora.getDay()] || [];
+    for (var i=0;i<tramos.length;i++){
+      if (hora >= tramos[i][0] && hora < tramos[i][1]) return {abierto:true, texto:"Abierto ahora · cierra a las " + fmtHora(tramos[i][1])};
+    }
+    for (var j=0;j<tramos.length;j++){
+      if (hora < tramos[j][0]) return {abierto:false, texto:"Cerrado ahora · abre hoy a las " + fmtHora(tramos[j][0])};
+    }
+    return {abierto:false, texto:"Cerrado ahora · consúltanos el próximo horario de apertura"};
+  }
+  function fmtHora(h){
+    var hh = Math.floor(h), mm = Math.round((h-hh)*60);
+    return (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm;
+  }
+  var est = estadoActual();
+  var estadoEl = document.getElementById("estado");
+  estadoEl.classList.toggle("open", est.abierto);
+  document.getElementById("estado-texto").textContent = est.texto;
+
+  // Formulario de reserva
+  var fServicio = document.getElementById("f-servicio");
+  var fFecha = document.getElementById("f-fecha");
+  var fHora = document.getElementById("f-hora");
+  var fNombre = document.getElementById("f-nombre");
+  var fTelefono = document.getElementById("f-telefono");
+  var fNotas = document.getElementById("f-notas");
+  var errorEl = document.getElementById("form-error");
+  var btnWa = document.getElementById("btn-whatsapp");
+  var btnCopiar = document.getElementById("btn-copiar");
+  var copiadoOk = document.getElementById("copiado-ok");
+
+  var hoyISO = hoy.toISOString().slice(0,10);
+  fFecha.min = hoyISO;
+
+  function fechaBonita(iso){
+    if (!iso) return "";
+    var p = iso.split("-");
+    var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+    return d.toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  function setResumen(id, valor){
+    var el = document.getElementById(id);
+    el.textContent = valor || (id === "r-nombre" || id === "r-telefono" ? "—" : "Sin elegir");
+    el.classList.toggle("vacio", !valor);
+  }
+  function textoResumen(){
+    var lineas = ["Hola Pink Nails, quiero reservar una cita:"];
+    lineas.push("· Servicio: " + (fServicio.value || "a consultar"));
+    lineas.push("· Día: " + (fechaBonita(fFecha.value) || "a concretar"));
+    lineas.push("· Hora preferida: " + (fHora.value || "a concretar"));
+    if (fNombre.value.trim()) lineas.push("· Nombre: " + fNombre.value.trim());
+    if (fTelefono.value.trim()) lineas.push("· Teléfono: " + fTelefono.value.trim());
+    if (fNotas.value.trim()) lineas.push("· Notas: " + fNotas.value.trim());
+    lineas.push("Gracias.");
+    return lineas.join("\n");
+  }
+  function actualizar(){
+    setResumen("r-servicio", fServicio.value);
+    setResumen("r-fecha", fechaBonita(fFecha.value));
+    setResumen("r-hora", fHora.value);
+    setResumen("r-nombre", fNombre.value.trim());
+    setResumen("r-telefono", fTelefono.value.trim());
+    btnWa.href = "https://wa.me/34622170847?text=" + encodeURIComponent(textoResumen());
+    copiadoOk.classList.remove("show");
+  }
+  [fServicio,fFecha,fHora,fNombre,fTelefono,fNotas].forEach(function(el){
+    el.addEventListener("input", actualizar);
+    el.addEventListener("change", actualizar);
+  });
+  actualizar();
+
+  function validar(){
+    var errores = [];
+    if (!fServicio.value) errores.push("elige un servicio");
+    if (!fFecha.value) errores.push("elige un día");
+    else if (fFecha.value < hoyISO) errores.push("el día no puede ser pasado");
+    else {
+      var p = fFecha.value.split("-");
+      var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+      if (d.getDay() === 0) errores.push("el domingo el centro está cerrado, elige otro día");
+    }
+    if (!fHora.value) errores.push("elige una hora");
+    if (!fNombre.value.trim()) errores.push("escribe tu nombre");
+    return errores;
+  }
+  document.getElementById("form-reserva").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var errores = validar();
+    if (errores.length) {
+      errorEl.textContent = "Casi listo: " + errores.join(", ") + ".";
+      errorEl.classList.add("show");
+      errorEl.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    errorEl.classList.remove("show");
+    actualizar();
+    document.querySelector(".resumen").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  btnCopiar.addEventListener("click", function(){
+    var texto = textoResumen();
+    function hecho(){ copiadoOk.classList.add("show"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(hecho).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); hecho(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Botones de servicio: preseleccionan y bajan al formulario
+  document.querySelectorAll("[data-servicio]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      fServicio.value = btn.getAttribute("data-servicio");
+      actualizar();
+      document.getElementById("reserva").scrollIntoView({behavior:"smooth"});
+      setTimeout(function(){ fFecha.focus({preventScroll:true}); }, 700);
+    });
+  });
+})();
+</script>
+
+<style>#demo-bar{position:fixed;inset:auto 0 0 0;z-index:99999;background:#111827;color:#fbbf24;
+font:600 14px system-ui,sans-serif;text-align:center;padding:10px 14px;border-top:2px solid #f59e0b}
+body{padding-bottom:52px!important}</style>
+<div id="demo-bar">DEMO NO OFICIAL · Versión limitada de portafolio · Los formularios no envían datos</div>
+<script>
+document.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();
+alert('Demo limitada: este formulario no envía datos.');},true);
+document.querySelectorAll('a[href^="https://wa.me"],a[href^="tel:"],a[href^="mailto:"]').forEach(a=>{
+a.removeAttribute('href');a.style.cursor='not-allowed';a.title='Desactivado en la demo';});
+</script>
+</body>
+</html>

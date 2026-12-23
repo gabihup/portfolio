@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo limitada · Bot de reservas ORKIVA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#e5e7eb;
+min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:min(520px,100%);background:#111827;border:1px solid #1f2937;border-radius:20px;overflow:hidden;
+box-shadow:0 24px 60px rgba(0,0,0,.5)}
+header{padding:18px 20px;background:linear-gradient(120deg,#0e7490,#7c3aed)}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+#chat{padding:18px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.45;font-size:15px}
+.bot{background:#1f2937;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:#0e7490;align-self:flex-end;border-bottom-right-radius:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+button{background:#0b1020;color:#22d3ee;border:1px solid #155e75;border-radius:999px;
+padding:9px 16px;font-size:14px;cursor:pointer}button:hover{background:#164e63;color:#fff}
+footer{padding:12px 18px;background:#f59e0b;color:#111827;font-weight:700;font-size:13px;text-align:center}
+</style></head><body>
+<div class="card">
+<header><h1>✂️ Barbería Ejemplo</h1><p>Bot de reservas · datos ficticios de demostración</p></header>
+<div id="chat"></div><div class="opts" id="opts"></div>
+<footer>DEMO LIMITADA · Sin backend · Nada se guarda ni se envía</footer>
+</div>
+<script>
+// Demo recortada: flujo fijo con datos ficticios. La versión real conecta
+// agenda, avisos al dueño y recordatorios; nada de eso está aquí.
+const chat=document.getElementById('chat'),opts=document.getElementById('opts');
+const say=(t,me)=>{const d=document.createElement('div');d.className='msg '+(me?'me':'bot');
+d.textContent=t;chat.appendChild(d);d.scrollIntoView({behavior:'smooth'});};
+const ask=(list,fn)=>{opts.innerHTML='';list.forEach(o=>{const b=document.createElement('button');
+b.textContent=o;b.onclick=()=>{say(o,true);opts.innerHTML='';setTimeout(()=>fn(o),450);};opts.appendChild(b);});};
+say('¡Hola! Soy el asistente de reservas. ¿Qué servicio quieres?');
+ask(['Corte · 15 €','Corte + barba · 22 €','Barba · 10 €'],s=>{
+ say('Perfecto: '+s+'. Hoy quedan estos huecos (ficticios):');
+ ask(['16:00','17:30','18:15','19:45'],h=>{
+  say('✅ Reserva de demostración confirmada: '+s+' a las '+h+'.');
+  say('En la versión real: se guarda en la agenda, avisa al dueño y te llega un recordatorio. Aquí no se ha guardado nada.');
+  ask(['Probar otra vez'],()=>location.reload());
+ });});
+</script></body></html>
